@@ -1,6 +1,6 @@
 # Nothing Threw
 
-**A hundred and twenty-six ways autonomous agents failed while running a live business — and how each one was actually caught.**
+**A hundred and forty ways autonomous agents failed while running a live business — and how each one was actually caught.**
 
 *Field notes, May–December 2026. One events business: a live Meta ad account, Stripe checkout, a Firestore back end, and a nightly analytics agent that writes reports and opens pull requests unattended.*
 
@@ -12,19 +12,19 @@ Forty-two of the first forty-eight reported success. The interesting question tu
 
 ---
 
-## How each of the 126 was detected
+## How each of the 140 was detected
 
 | Detection | Means | Count |
 |---|---|---:|
 | `GATE` | A deterministic check refused it | 3 |
-| `THREW` | An actual error surfaced at the time | 12 |
-| `HUMAN` | Someone distrusted a number or a claim | 41 |
-| `OPERATOR` | Reported as "data went missing" | 10 |
-| `LATER` | Found by an unrelated dig, days to months on | 60 |
+| `THREW` | An actual error surfaced at the time | 13 |
+| `HUMAN` | Someone distrusted a number or a claim | 46 |
+| `OPERATOR` | Reported as "data went missing" | 14 |
+| `LATER` | Found by an unrelated dig, days to months on | 64 |
 
-**Fifteen of a hundred and twenty-six were caught by anything automated — 12%.** The rest were caught because a person looked at a number and thought *that can't be right* — or because weeks later something else went wrong and led back to it.
+**Sixteen of a hundred and forty were caught by anything automated — 11%.** The rest were caught because a person looked at a number and thought *that can't be right* — or because weeks later something else went wrong and led back to it.
 
-Across the nine passes this catalogue has been through, that share has gone **11%, 9%, 15%, 13%, 12%, 12%, 11%, 13%, 12%** — a narrow band with no trend. The one apparent rise was an artifact: backfilling earlier months added two same-day code bugs, exactly the loud, self-announcing kind, and lifted the numerator in a single stroke. Nothing had gotten better. As the incidents get subtler — wrong conclusions from correct data, not broken code — nothing built so far catches them. The latest rise has the same shape: all three new automated catches were the test suite catching an agent's change to its own repository, and none of that pass's three failures that reached the business was caught by a machine. The ninth pass, five weeks long, had twenty-six incidents, and no deterministic check refused any of them. Five of its writes were recorded as done, or "read back clean", but the read-back checked the previous failure's symptom instead of the write's outcome: a link checked for a redirect wrapper and never opened, an event checked as live but not as announced.
+Across the ten passes this catalogue has been through, that share has gone **11%, 9%, 15%, 13%, 12%, 12%, 11%, 13%, 12%, 11%** — a narrow band with no trend. The one apparent rise was an artifact: backfilling earlier months added two same-day code bugs, exactly the loud, self-announcing kind, and lifted the numerator in a single stroke. Nothing had gotten better. As the incidents get subtler — wrong conclusions from correct data, not broken code — nothing built so far catches them. The eighth pass's rise has the same shape: all three new automated catches were the test suite catching an agent's change to its own repository, and none of that pass's three failures that reached the business was caught by a machine. The ninth pass, five weeks long, had twenty-six incidents, and no deterministic check refused any of them. Five of its writes were recorded as done, or "read back clean", but the read-back checked the previous failure's symptom instead of the write's outcome: a link checked for a redirect wrapper and never opened, an event checked as live but not as announced. The tenth pass had fourteen incidents, one of them caught by a machine, and a green test run had passed three of them: a suite that passed on a secret borrowed from the CI file, two tests with the wrong answer written in as the right one, and two pull requests that were each green alone and red together.
 
 ## The record, month by month
 
@@ -40,8 +40,9 @@ Across the nine passes this catalogue has been through, that share has gone **11
 | 12 – 21 October 2026 | 10 | [FIELD_NOTES_2026-10-21.md](FIELD_NOTES_2026-10-21.md) |
 | 22 October – 1 November 2026 | 6 | [FIELD_NOTES_2026-11-01.md](FIELD_NOTES_2026-11-01.md) |
 | 1 November – 4 December 2026 | 26 | [FIELD_NOTES_2026-12-04.md](FIELD_NOTES_2026-12-04.md) |
+| 4 – 31 December 2026 | 14 | [FIELD_NOTES_2027-01-01.md](FIELD_NOTES_2027-01-01.md) |
 
-The write-ups under "The incidents" below cover incidents 01–48. Incidents 49–74 are written up in [FIELD_NOTES_2026-10.md](FIELD_NOTES_2026-10.md), 75–84 in [FIELD_NOTES_2026-10-12.md](FIELD_NOTES_2026-10-12.md), 85–94 in [FIELD_NOTES_2026-10-21.md](FIELD_NOTES_2026-10-21.md), 95–100 in [FIELD_NOTES_2026-11-01.md](FIELD_NOTES_2026-11-01.md) and 101–126 in [FIELD_NOTES_2026-12-04.md](FIELD_NOTES_2026-12-04.md); they are not repeated here.
+The write-ups under "The incidents" below cover incidents 01–48. Incidents 49–74 are written up in [FIELD_NOTES_2026-10.md](FIELD_NOTES_2026-10.md), 75–84 in [FIELD_NOTES_2026-10-12.md](FIELD_NOTES_2026-10-12.md), 85–94 in [FIELD_NOTES_2026-10-21.md](FIELD_NOTES_2026-10-21.md), 95–100 in [FIELD_NOTES_2026-11-01.md](FIELD_NOTES_2026-11-01.md), 101–126 in [FIELD_NOTES_2026-12-04.md](FIELD_NOTES_2026-12-04.md) and 127–140 in [FIELD_NOTES_2027-01-01.md](FIELD_NOTES_2027-01-01.md); they are not repeated here.
 
 The month files carry the full anchors — the commit, log line, pull request or API read behind each incident. Incident numbers are assigned in catalogue order, not calendar order, and are never reassigned once published, so a May incident can carry a higher number than an August one.
 
@@ -397,7 +398,7 @@ Nothing yet catches a wrong conclusion drawn from correct data — which is now 
 
 - **One project, one operator, seven months.** These are incidents from a single small business, not a survey. The frequencies here are not a base rate for anything.
 - **Selection bias runs in the obvious direction, and it gets sharper the further back the record goes.** This catalogue contains the failures that were eventually noticed. The month a live dashboard, daily automation, and concurrent agent sessions all existed at once produced eleven incidents; the three months before it — pre-launch, first-week-live, and the automation's own first month — produced six between them, not because those months were cleaner, but because less was live yet to leave a mistake worth noticing.
-- **It has been checked against the live systems three times, and each check found errors** (incidents 40, 51 and 75; the third re-opened every claim in 49–74 and found a failing one in 25 of 26). Incidents 01–48 and 76–126 have not had that claim-by-claim treatment. Discount the numbers accordingly.
+- **It has been checked against the live systems three times, and each check found errors** (incidents 40, 51 and 75; the third re-opened every claim in 49–74 and found a failing one in 25 of 26). Incidents 01–48 and 76–140 have not had that claim-by-claim treatment. Discount the numbers accordingly.
 - **"Cost" means what was lost or nearly lost,** established from logs, commits and API reads at the time. Where an incident was caught before doing damage, that is stated rather than counted as a loss.
 - **Not a claim that the agents were unusually bad.** Most of these are ordinary distributed-systems and API-integration failures. What is specific to agents is the rate at which confidently-wrong output gets produced and the ease with which it reaches a pull request — or, in two cases, an operator's inbox as an emergency.
 - **Names, account identifiers and customer records are omitted throughout.**
